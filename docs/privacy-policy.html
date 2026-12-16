@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — XtreamIPTV Pro</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #141923;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #e50914;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 28px; color: #fff; margin-bottom: 6px; }
+    h2 { font-size: 19px; color: #fff; margin: 22px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    p { margin-bottom: 12px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 8px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    a { color: #60a5fa; }
+    .top-links { margin-bottom: 16px; font-size: 14px; }
+    .top-links a { margin-right: 16px; text-decoration: none; }
+    code { background: #1e2636; padding: 2px 6px; border-radius: 5px; font-size: 13px; color: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: #fff; background: #1a2130; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-links">
+      <a href="index.html">&larr; App Home &amp; Support</a>
+      <a href="delete-account.html">Account &amp; Data Deletion</a>
+    </div>
+
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p class="muted">
+        <strong>App Name:</strong> XtreamIPTV Pro (<code>com.xtreamiptv.pro</code>)<br />
+        <strong>Developer:</strong> Suren Pun<br />
+        <strong>Effective Date:</strong> December 16, 2026
+      </p>
+
+      <p>
+        This Privacy Policy explains how <strong>Suren Pun</strong> ("we", "our", or "us") handles
+        information in connection with the <strong>XtreamIPTV Pro</strong> Android TV application
+        (package ID <code>com.xtreamiptv.pro</code>).
+      </p>
+
+      <h2>1. Summary &amp; Core Privacy Principles</h2>
+      <ul>
+        <li><strong>No Developer Account Required:</strong> XtreamIPTV Pro works without creating a developer-hosted user account.</li>
+        <li><strong>No Ads or Behavioral Tracking:</strong> We do not use advertising SDKs (such as AdMob), Firebase Analytics, or Crashlytics.</li>
+        <li><strong>Bring-Your-Own-Content Player:</strong> We do not supply, host, or monitor any IPTV playlists, channels, or video streams.</li>
+        <li><strong>Local-First Encrypted Storage:</strong> Your playlist URLs, Xtream Codes credentials, SMB/NAS network share credentials, and Parental PIN are stored locally on your device using Android's hardware-backed <code>EncryptedSharedPreferences</code> (AES-256-GCM).</li>
+      </ul>
+
+      <h2>2. Information Handled by the App</h2>
+      <ul>
+        <li><strong>User-Provided Playlist &amp; Server Credentials:</strong> M3U URLs, Xtream Codes server URLs/usernames/passwords, and optional SMB/NAS credentials entered by you are stored strictly locally on your device (encrypted via <code>EncryptedSharedPreferences</code>) so the app can connect directly to your chosen servers.</li>
+        <li><strong>Playback, Favorites &amp; App Preferences:</strong> Favorites, watch history/resume positions, hidden/reordered groups, EPG caches, scheduled program reminders, and UI settings are stored locally in SQLite and <code>SharedPreferences</code>.</li>
+        <li><strong>Optional Multi-Device Cloud Sync:</strong> If you explicitly configure your own Cloud Sync endpoint and pairing code, your playlist payload is encrypted client-side (AES-256-GCM) before transmission to the endpoint you configured.</li>
+        <li><strong>In-App Purchases (Google Play Billing):</strong> Pro trial and subscription/lifetime unlocks are processed exclusively by Google Play Billing (<code>com.android.billingclient:billing-ktx</code>). We do not collect or store your credit card or payment instrument details; Google Play provides only an anonymous purchase token and entitlement state.</li>
+      </ul>
+
+      <h2>3. Permissions Requested &amp; Why</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Android Permission</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+            <td>Connect to user-configured M3U/Xtream/SMB streams, load EPG schedules, fetch public movie/sports metadata, and verify Google Play Billing purchases.</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code></td>
+            <td>Show user-scheduled program reminder notifications and fallback Watch Now alerts.</td>
+          </tr>
+          <tr>
+            <td><code>SCHEDULE_EXACT_ALARM</code> &amp; <code>RECEIVE_BOOT_COMPLETED</code></td>
+            <td>Trigger user-scheduled program reminders at the exact broadcast time and reschedule pending reminders after a TV reboot.</td>
+          </tr>
+          <tr>
+            <td><code>SYSTEM_ALERT_WINDOW</code></td>
+            <td>Optional user-granted permission to display the 10-second program reminder countdown card over other TV apps before auto-switching channels.</td>
+          </tr>
+          <tr>
+            <td><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SHORT_SERVICE</code></td>
+            <td>Keep the 10-second reminder countdown overlay alive until the user watches or cancels.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. Third-Party Services &amp; Network Requests</h2>
+      <p>XtreamIPTV Pro communicates only with the following services:</p>
+      <ul>
+        <li><strong>User-Configured Media &amp; Storage Servers:</strong> Your IPTV/M3U/Xtream servers, local SMB/NAS shares, and optional user-configured Cloud Sync endpoint.</li>
+        <li><strong>Google Play Billing:</strong> Processes in-app purchases under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
+        <li><strong>Public Metadata &amp; Sports Schedule APIs:</strong> Anonymous, read-only requests (sending only movie/series/sport titles or schedule dates—never personal user data) to TMDB/Cinemeta (VOD artwork/cast/trailers), ESPN/TheSportsDB/Cricinfo (live sports fixtures), and optional subtitle lookup providers.</li>
+      </ul>
+
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        Because your playlists, credentials, watch history, and recordings reside locally on your device, they remain on
+        your device only until you remove them in-app, clear app data, or uninstall XtreamIPTV Pro. For full
+        instructions—including email deletion requests—see our
+        <a href="delete-account.html">Account &amp; Data Deletion page</a>.
+      </p>
+
+      <h2>6. Children's Privacy</h2>
+      <p>
+        XtreamIPTV Pro is not directed to children under the age of 13 (or the applicable age of digital consent in your
+        jurisdiction). We do not knowingly collect personal information from children. The app also includes an optional
+        local Parental PIN lock.
+      </p>
+
+      <h2>7. Security</h2>
+      <p>
+        Sensitive credentials (Xtream logins, SMB/NAS passwords, and Parental PINs) are encrypted at rest using Android
+        <code>EncryptedSharedPreferences</code> (AES-256-GCM / AES-256-SIV) and backed by the Android Keystore where
+        supported by the device hardware.
+      </p>
+
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated
+        Effective Date.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have questions or requests regarding this Privacy Policy, contact:<br />
+        <strong>Developer:</strong> Suren Pun<br />
+        <strong>Email:</strong> <a href="mailto:suren2025yt@gmail.com">suren2025yt@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
